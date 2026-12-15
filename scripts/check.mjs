@@ -8,3 +8,11 @@ for(const p of ['index.html','eliminar-cuenta.html']){
  if(/propuesta visual de landing|generado por ia/i.test(html)) throw new Error('Texto provisional visible: '+p);
 }
 console.log('Estructura y recursos mínimos OK');
+
+const hero = readFileSync('index.html', 'utf8');
+if (hero.includes('client.apprazi.com')) throw new Error('El Hero productivo no debe apuntar a Apprazi');
+const accessLinks = [...hero.matchAll(/href="https:\/\/app\.galerink\.com\/signin"/g)];
+if (accessLinks.length !== 7) throw new Error('Verificar los siete enlaces de acceso al piloto');
+if (!hero.includes('href="/eliminar-cuenta"')) throw new Error('Falta enlace de eliminación de cuenta');
+if (/Prueba gratis|15 días gratis/i.test(hero)) throw new Error('El acceso público aún está cerrado');
+console.log('Enlaces productivos y acceso por invitación OK');

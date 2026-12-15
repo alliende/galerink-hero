@@ -41,9 +41,10 @@
 
   function trackTrialClick(event) {
     if (event.type === 'auxclick' && event.button !== 1) return;
-    const cta = event.target.closest('[data-trial-cta]');
+    const cta = event.target.closest('[data-pilot-cta], [data-trial-cta]');
     if (cta) {
-      track('hero_trial_clicked', { ...visit, cta_location: cta.dataset.trialCta });
+      const pilot = cta.hasAttribute('data-pilot-cta');
+      track(pilot ? 'hero_pilot_clicked' : 'hero_trial_clicked', { ...visit, cta_location: pilot ? cta.dataset.pilotCta : cta.dataset.trialCta });
     }
   }
 

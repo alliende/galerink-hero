@@ -2,7 +2,8 @@
 
 **Estado:** estándar acordado para `alliende/galerink-hero`.  
 **Servicio:** Cloudflare Pages con integración GitHub nativa.  
-**Dominio de producción:** `apprazi.com` y URL técnica `galerink-hero.pages.dev`.  
+**Dominio de producción Galerink:** `galerink.com` y URL técnica `galerink-production.pages.dev`.
+**Apprazi:** proyecto Pages `apprazi-production`, rama `apprazi-production`, dominio `apprazi.com` y URL técnica histórica `galerink-hero.pages.dev`. No fusionar cambios de Galerink a esa rama.  
 **Rama productiva:** `main`.
 
 ## Principio
@@ -14,12 +15,12 @@ No utilizar un workflow separado de Wrangler ni publicar assets manualmente. Git
 ## Flujo estándar
 
 1. **Issue:** declarar problema, objetivo y criterios de aceptación. Los cambios triviales pueden ir directo a PR, manteniendo trazabilidad.
-2. **Implementación:** crear `feature/<descripcion>` desde `main`; mantener commits enfocados.
+2. **Implementación:** crear `feature/galerink-<descripcion>` desde `main`; mantener commits enfocados.
 3. **PR hacia `main`:** describir alcance, evidencia visual, pruebas, riesgos y rollback.
 4. **Validación automática:** `npm run check && npm run build` (CI en GitHub); Cloudflare Pages genera una preview de la rama/PR.
 5. **Revisión humana:** verificar la preview en escritorio y móvil, imágenes, CTA, enlaces, accesibilidad básica, SEO, las rutas críticas y cualquier cambio legal o de precios. Confirmar que la preview corresponde al último commit.
 6. **Release:** con checks verdes y revisión aprobada, **Squash and merge** del PR en `main`. Cloudflare Pages despliega automáticamente el commit de `main`.
-7. **Verificación posterior:** confirmar deployment `success`, verificar `https://apprazi.com/`, `/eliminar-cuenta`, CTA principales y ausencia de recursos faltantes.
+7. **Verificación posterior:** confirmar deployment `success`, verificar `https://galerink.com/`, `/eliminar-cuenta`, CTA a `https://app.galerink.com/signin` y ausencia de recursos faltantes.
 8. **Cierre:** cerrar el issue con enlaces al PR, commit y despliegue; registrar correcciones pendientes.
 
 ## Configuración de Cloudflare Pages
@@ -32,7 +33,10 @@ No utilizar un workflow separado de Wrangler ni publicar assets manualmente. Git
 | Build command | `npm run check && npm run build` |
 | Output directory | `dist` |
 | Root directory | `/` |
-| Previews | Habilitadas para ramas de desarrollo |
+| Proyecto Pages | `galerink-production` |
+| Previews | `feature/galerink-*`, excluida `apprazi-production` |
+
+Apprazi excluye `main` y `feature/galerink-*` de sus previews. Sus releases se mantienen independientes.
 
 Cambios en Cloudflare o DNS se controlan como tareas separadas, no se mezclan innecesariamente con releases de contenido.
 
