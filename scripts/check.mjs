@@ -16,3 +16,16 @@ if (accessLinks.length !== 7) throw new Error('Verificar los siete enlaces de ac
 if (!hero.includes('href="/eliminar-cuenta"')) throw new Error('Falta enlace de eliminación de cuenta');
 if (/Prueba gratis|15 días gratis/i.test(hero)) throw new Error('El acceso público aún está cerrado');
 console.log('Enlaces productivos y acceso por invitación OK');
+
+const routes = ['privacidad', 'terminos-y-condiciones', 'rgpd', 'contacto', 'eliminar-cuenta'];
+const footer = hero.match(/<footer>[^]*?<\/footer>/)?.[0];
+for (const route of routes) {
+  const html = readFileSync(route + '.html', 'utf8');
+  if (!footer?.includes('href="/' + route + '"') || !html.includes(footer)) {
+    throw new Error('Revisar navegación de ' + route);
+  }
+  if (!html.includes('<title>') || !html.includes('name="description"')) {
+    throw new Error('Faltan metadatos en ' + route);
+  }
+}
+if (!existsSync('js/contact.js')) throw new Error('Falta el formulario de contacto');

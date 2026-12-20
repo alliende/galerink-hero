@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 
-for (const path of ['index.html', 'eliminar-cuenta.html', 'css', 'js', 'assets', '_redirects', 'robots.txt']) {
+for (const path of ['index.html', 'eliminar-cuenta.html', 'privacidad.html', 'terminos-y-condiciones.html', 'rgpd.html', 'contacto.html', 'css', 'js', 'assets', '_redirects', 'robots.txt']) {
   if (existsSync(path)) cpSync(path, 'dist/' + path, { recursive: true });
 }
 
@@ -22,3 +22,4 @@ if (token) {
 }
 
 console.log('Sitio estático generado en dist/');
+
