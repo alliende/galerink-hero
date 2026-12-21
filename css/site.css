@@ -34,3 +34,23 @@
   .account-actions{gap:8px;font-size:12px}
   .account-actions .nav-cta{font-size:12px;padding:8px 9px}
 }
+
+.pwa{margin:0;text-align:center;container-type:inline-size}
+.devices{display:flex;justify-content:center;align-items:center;padding:5% 0 9%}
+.phone{width:42%;background:white;aspect-ratio:1/1.92;border:1.25cqw solid #132324;border-radius:6cqw;box-shadow:0 3cqw 6cqw #09282b30;overflow:hidden;font-size:2.15cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;transform:rotate(-6deg)}
+.phone b{font-size:3.3cqw}
+.phone img{width:100%;margin:2cqw 0}
+.phone strong{font-size:2.5cqw}
+.detail{background:var(--dark);color:white;margin:6% 0 0 -4%;transform:rotate(5deg)}
+.detail div{width:100%;height:68%;background:url(/assets/boda.webp) left top/278% auto}
+.detail strong{color:var(--lime)}
+.compare table{width:100%;border-spacing:0;text-align:left;background:white;border-radius:22px;overflow:hidden;line-height:1.45}
+.compare th,.compare td{padding:22px;border-bottom:1px solid var(--line)}
+.compare thead{background:var(--dark);color:white}
+.compare thead th:last-child{background:var(--lime);color:var(--dark)}
+.compare td:last-child{background:#effbd7;font-weight:600}
+@media(max-width:700px){
+ .compare th,.compare td{padding:14px 7px;font-size:clamp(12px,3vw,15px);overflow-wrap:anywhere}
+ .compare table{table-layout:fixed}
+ .compare th:first-child{width:30%}
+}
