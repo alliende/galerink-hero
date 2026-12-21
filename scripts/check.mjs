@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-const required = ['index.html','eliminar-cuenta.html','css/site.css','js/site.js','assets/galerink-logo.png','assets/galerink-logo-white.png','assets/favicon.ico','assets/hero-event.webp','assets/attendees.webp','assets/branding.webp','assets/workflow-camera.webp','assets/workflow-qr.webp','assets/workflow-dashboard.webp'];
+const required = ['index.html','eliminar-cuenta.html','css/site.css','js/site.js','assets/galerink-logo.png','assets/galerink-logo-white.png','assets/favicon.ico','assets/hero-event.webp','assets/attendees.webp','assets/admin.webp','assets/viewer.webp','assets/detail.webp','assets/workflow-camera.webp','assets/workflow-qr.webp','assets/workflow-dashboard.webp'];
 const missing=required.filter(p=>!existsSync(p));
 if(missing.length){console.error('Faltan archivos requeridos:\n'+missing.join('\n'));process.exit(1);}
 for(const p of ['index.html','eliminar-cuenta.html']){
