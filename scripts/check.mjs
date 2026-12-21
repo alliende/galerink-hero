@@ -15,6 +15,10 @@ const accessLinks = [...hero.matchAll(/href="https:\/\/app\.galerink\.com\/signi
 if (accessLinks.length !== 7) throw new Error('Verificar los siete enlaces de acceso al piloto');
 if (!hero.includes('href="/eliminar-cuenta"')) throw new Error('Falta enlace de eliminación de cuenta');
 if (/Prueba gratis|15 días gratis/i.test(hero)) throw new Error('El acceso público aún está cerrado');
+const trialButtons = [...hero.matchAll(/data-pilot-cta="[^"]+">([^<]+)<\/a>/g)];
+if (trialButtons.length !== 6 || trialButtons.some(([, label]) => label !== 'Probar gratis') || !hero.includes('Piloto con acceso por invitación')) {
+  throw new Error('Revisar los seis botones de prueba y el aviso de invitación');
+}
 console.log('Enlaces productivos y acceso por invitación OK');
 
 const routes = ['privacidad', 'terminos-y-condiciones', 'rgpd', 'contacto', 'eliminar-cuenta'];
