@@ -42,20 +42,19 @@ assert.doesNotMatch(
   /client\.apprazi\.com|app\.galerink\.com\/signup|sticky-cta|cl-toggle|15 días gratis/i,
 );
 assert.ok(hero.includes("<!-- hero-analytics -->"));
-const buttons = [...hero.matchAll(/<(?:a|form)\s[^>]*data-pilot-cta="([^"]+)"[^>]*>/g)];
+const buttons = [...hero.matchAll(/<a\s[^>]*data-pilot-cta="([^"]+)"[^>]*>/g)];
 assert.deepEqual(
   buttons.map((m) => m[1]),
   ["header", "hero", "pricing", "closing"],
 );
 for (const [tag, location] of buttons) {
-  const attr = location === "hero" ? "action" : "href";
-  assert.ok(tag.includes(attr + '="' + signin + '"'), "Destino incorrecto en " + location);
+  assert.ok(tag.includes("href" + '="' + signin + '"'), "Destino incorrecto en " + location);
 }
 assert.equal(hero.match(/>Probar gratis</g)?.length, 4);
 assert.doesNotMatch(
-  hero.match(/<form[^>]+id="registro"[^]*?<\/form>/)[0],
-  /\bname=/,
-  "No enviar el correo en la URL",
+  hero,
+  /email-hero|js-signup|type="email"/,
+  "El hero debe enlazar directamente sin pedir correo",
 );
 assert.equal(hero.match(/data-fmt="(?:45|169|916)"/g)?.length, 4);
 assert.ok(hero.includes('id="live-phone"'));

@@ -2414,33 +2414,7 @@ a.gk-btn {
   color: #c9dad8;
   font-size: 20px;
 }
-.signup {
-  display: flex;
-  gap: 8px;
-  margin-top: 32px;
-  max-width: 520px;
-  padding: 6px;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: var(--shadow-float);
-}
-.signup input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  padding: 0 18px;
-  font: 500 16px var(--font-sans);
-  color: var(--textPrimary);
-  border-radius: 999px;
-}
-.signup input:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--brandPrimary);
-}
-.signup .gk-btn {
-  flex: none;
-}
+
 .signup.done {
   justify-content: center;
   align-items: center;
@@ -3340,13 +3314,6 @@ footer {
     padding: 14px 12px;
     font-size: 14px;
   }
-  .signup {
-    flex-direction: column;
-    border-radius: 28px;
-  }
-  .signup input {
-    min-height: 52px;
-  }
 }
 
 /* ===== v2 ===== */
@@ -3372,22 +3339,7 @@ body {
   text-transform: uppercase;
   color: var(--brandAccent);
 }
-.signup-msg {
-  margin: 10px 4px 0;
-  font-size: 15px;
-  font-weight: 600;
-  min-height: 0;
-}
-.signup-msg:empty {
-  display: none;
-}
-.signup-msg a {
-  color: var(--brandAccent);
-  font-weight: 750;
-}
-.signup input[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 2px var(--danger);
-}
+
 button.inline-link {
   border: 0;
   background: none;
@@ -4075,7 +4027,6 @@ footer {
   }
 }
 
-
 .slot .clip,
 .stage > img,
 .metrics-shot > img {
@@ -4285,9 +4236,7 @@ footer {
     font-size: 11px;
     letter-spacing: 0.06em;
   }
-  .hero .signup {
-    margin-top: 20px;
-  }
+
   .hero .signup-note {
     font-size: 13px;
   }
@@ -4528,4 +4477,15 @@ footer {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.hero-trial {
+  margin-top: 28px;
+  min-width: 190px;
+}
+@media (max-width: 720px) {
+  .hero-trial {
+    width: 100%;
+    margin-top: 20px;
+  }
 }
