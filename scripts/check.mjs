@@ -1,35 +1,63 @@
-import { existsSync, readFileSync } from 'node:fs';
-const required = ['index.html','eliminar-cuenta.html','css/site.css','js/site.js','assets/galerink-logo.png','assets/galerink-logo-white.png','assets/favicon.ico','assets/hero-event.webp','assets/attendees.webp','assets/admin.webp','assets/viewer.webp','assets/detail.webp','assets/workflow-camera.webp','assets/workflow-qr.webp','assets/workflow-dashboard.webp'];
-const missing=required.filter(p=>!existsSync(p));
-if(missing.length){console.error('Faltan archivos requeridos:\n'+missing.join('\n'));process.exit(1);}
-for(const p of ['index.html','eliminar-cuenta.html']){
- const html=readFileSync(p,'utf8');
- if(!html.includes('<html')||!html.includes('<title>')) throw new Error('Documento HTML inválido: '+p);
- if(/propuesta visual de landing|generado por ia/i.test(html)) throw new Error('Texto provisional visible: '+p);
-}
-console.log('Estructura y recursos mínimos OK');
+import { existsSync, readFileSync } from "node:fs";
+import assert from "node:assert/strict";
 
-const hero = readFileSync('index.html', 'utf8');
-if (hero.includes('client.apprazi.com')) throw new Error('El Hero productivo no debe apuntar a Apprazi');
-const accessLinks = [...hero.matchAll(/href="https:\/\/app\.galerink\.com\/signin"/g)];
-if (accessLinks.length !== 7) throw new Error('Verificar los siete enlaces de acceso al piloto');
-if (!hero.includes('href="/eliminar-cuenta"')) throw new Error('Falta enlace de eliminación de cuenta');
-if (/Prueba gratis|15 días gratis/i.test(hero)) throw new Error('El acceso público aún está cerrado');
-const trialButtons = [...hero.matchAll(/data-pilot-cta="[^"]+">([^<]+)<\/a>/g)];
-if (trialButtons.length !== 6 || trialButtons.some(([, label]) => label !== 'Probar gratis') || !hero.includes('Piloto con acceso por invitación')) {
-  throw new Error('Revisar los seis botones de prueba y el aviso de invitación');
-}
-console.log('Enlaces productivos y acceso por invitación OK');
+const read = (path) => readFileSync(path, "utf8");
+const hero = read("index.html");
+const routes = ["privacidad", "terminos-y-condiciones", "rgpd", "contacto", "eliminar-cuenta"];
+const signin = "https://app.galerink.com/signin";
 
-const routes = ['privacidad', 'terminos-y-condiciones', 'rgpd', 'contacto', 'eliminar-cuenta'];
-const footer = hero.match(/<footer>[^]*?<\/footer>/)?.[0];
-for (const route of routes) {
-  const html = readFileSync(route + '.html', 'utf8');
-  if (!footer?.includes('href="/' + route + '"') || !html.includes(footer)) {
-    throw new Error('Revisar navegación de ' + route);
+for (const file of [
+  "assets/boda.webp",
+  "assets/second.webp",
+  "assets/eventos.webp",
+  "assets/og-galerink.png",
+  "js/contact.js",
+  "js/site.js",
+  "js/hero-analytics.js",
+  "css/landing.css",
+]) {
+  assert.ok(existsSync(file), "Falta " + file);
+}
+
+const pageFooter = (html) => html.match(/<footer>[^]*?<\/footer>/)?.[0];
+const secondaryFooter = pageFooter(read("contacto.html"));
+for (const route of ["index", ...routes]) {
+  const html = read(route + ".html");
+  assert.match(html, /<html\b/);
+  assert.match(html, /<title>/);
+  assert.match(html, /name="description"/);
+  assert.doesNotMatch(html, /propuesta visual de landing|generado por ia|Latinoamérica/i);
+  const footer = pageFooter(html);
+  if (route !== "index") assert.equal(footer, secondaryFooter);
+  for (const path of routes) {
+    assert.ok(footer.includes('href="/' + path + '"'), route + " sin enlace a " + path);
   }
-  if (!html.includes('<title>') || !html.includes('name="description"')) {
-    throw new Error('Faltan metadatos en ' + route);
+  for (const [, asset] of html.matchAll(/(?:src|poster|href)="\/?((?:assets|css|js)\/[^"]+)"/g)) {
+    assert.ok(existsSync(asset), "Falta " + asset);
   }
 }
-if (!existsSync('js/contact.js')) throw new Error('Falta el formulario de contacto');
+
+assert.doesNotMatch(
+  hero,
+  /client\.apprazi\.com|app\.galerink\.com\/signup|sticky-cta|cl-toggle|15 días gratis/i,
+);
+assert.ok(hero.includes("<!-- hero-analytics -->"));
+const buttons = [...hero.matchAll(/<(?:a|form)\s[^>]*data-pilot-cta="([^"]+)"[^>]*>/g)];
+assert.deepEqual(
+  buttons.map((m) => m[1]),
+  ["header", "hero", "pricing", "closing"],
+);
+for (const [tag, location] of buttons) {
+  const attr = location === "hero" ? "action" : "href";
+  assert.ok(tag.includes(attr + '="' + signin + '"'), "Destino incorrecto en " + location);
+}
+assert.equal(hero.match(/>Probar gratis</g)?.length, 4);
+assert.doesNotMatch(
+  hero.match(/<form[^>]+id="registro"[^]*?<\/form>/)[0],
+  /\bname=/,
+  "No enviar el correo en la URL",
+);
+assert.equal(hero.match(/data-fmt="(?:45|169|916)"/g)?.length, 4);
+assert.ok(hero.includes('id="live-phone"'));
+assert.ok(hero.includes("mailto:hola@galerink.com?subject=Ayuda"));
+console.log("Recursos, navegación, acceso, galería y contacto OK");
