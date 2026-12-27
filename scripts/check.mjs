@@ -1,6 +1,10 @@
+import { config } from '../js/stores.js';
+import { validateStores } from './validate-stores.mjs';
 import { pages, footer, renderPage } from "./pages.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+
+validateStores(config);
 
 const read = (path) => readFileSync(path, "utf8");
 const hero = renderPage("index");
@@ -29,6 +33,13 @@ for (const route of pages) {
   assert.match(html, /<title>/);
   assert.match(html, /name="description"/);
   assert.doesNotMatch(html, /propuesta visual de landing|generado por ia|Latinoamérica/i);
+  assert.equal(html.match(/<header class="site-head"/g)?.length, 1);
+  assert.ok(html.includes('href="/css/tokens.css"'));
+  assert.ok(html.includes('href="/css/header.css"'));
+  assert.ok(html.includes('src="/assets/landing/logo.png"'));
+  if (route !== "index") {
+    assert.ok(html.includes(route === "descargar" ? '>Iniciar sesión</a>' : '>Volver al sitio</a>'));
+  }
   assert.equal(html.match(/<footer\b/g)?.length, 1);
   assert.ok(html.includes(footer));
   assert.ok(html.includes('href="/css/footer.css"'));
@@ -46,7 +57,9 @@ assert.doesNotMatch(
 );
 assert.ok(hero.includes("<!-- hero-analytics -->"));
 assert.ok(read("descargar.html").includes("<!-- hero-analytics -->"));
-assert.equal(hero.match(/href="\/descargar\?/g)?.length, 2);
+for (const medium of ["qr_card", "footer", "workflow"]) {
+  assert.ok(hero.includes('href="/descargar?utm_source=hero&amp;utm_medium=' + medium + '"'));
+}
 assert.doesNotMatch(read("descargar.html"), /href="https:\/\/(apps\.apple|play\.google)\.com/);
 
 const buttons = [...hero.matchAll(/<a\s[^>]*data-pilot-cta="([^"]+)"[^>]*>/g)];

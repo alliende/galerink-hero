@@ -1,5 +1,9 @@
+import { config } from '../js/stores.js';
+import { validateStores } from './validate-stores.mjs';
 import { pages, renderPage } from './pages.mjs';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+
+validateStores(config);
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
@@ -23,7 +27,7 @@ if (token) {
     const page = readFileSync(file, 'utf8');
     writeFileSync(file, page.replace('<!-- hero-analytics -->', [
       '<script src="/js/mixpanel.js" defer></script>',
-      `<script src="/js/hero-analytics.js" data-mixpanel-token="${token}" defer></script>`,
+      `<script src="/js/hero-analytics.js" data-mixpanel-token="${token}" type="module"></script>`,
     ].join('\n')));
   }
 }

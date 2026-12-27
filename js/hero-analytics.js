@@ -1,5 +1,5 @@
 (() => {
-  const token = document.currentScript.dataset.mixpanelToken;
+  const token = document.querySelector('script[data-mixpanel-token]')?.dataset.mixpanelToken;
   const mixpanel = window.mixpanel;
   if (!token || !mixpanel) return;
 
@@ -8,13 +8,13 @@
   const visit = { surface: 'hero' };
   // Solo códigos de campaña conocidos. Nunca enviar la URL, el texto de ayuda ni datos del destinatario.
   const allowed = {
-    utm_source: ['hero', 'desktop_qr', 'instagram', 'whatsapp', 'email', 'brevo', 'plg', 'qr', 'facebook'],
-    utm_medium: ['workflow', 'footer', 'email', 'social', 'qr', 'onboarding', 'organic', 'referral'],
-    utm_campaign: ['onboarding', 'plg', 'download', 'descargar', 'hero_qa', 'launch'],
+    utm_source: ['hero', 'hero_qr', 'desktop_qr', 'ig', 'chatgpt.com', 'instagram', 'whatsapp', 'email', 'brevo', 'plg', 'qr', 'facebook'],
+    utm_medium: ['workflow', 'footer', 'qr_card', 'email', 'social', 'qr', 'onboarding', 'organic', 'referral'],
+    utm_campaign: ['onboarding', 'plg', 'download', 'descargar', 'hero_qa', 'hero_prod_qa_pr7', 'launch'],
   };
   for (const name of ['utm_source', 'utm_medium', 'utm_campaign']) {
     const value = params.get(name)?.trim();
-    if (value && (!download || allowed[name].includes(value))) visit[name] = value;
+    if (allowed[name].includes(value)) visit[name] = value;
   }
 
   try {
@@ -28,7 +28,7 @@
       persistence: 'localStorage',
       cross_subdomain_cookie: false,
       property_blacklist: ['$current_url', '$referrer', '$referring_domain', '$initial_referrer', '$initial_referring_domain'],
-      ...(download ? { ip: false } : {}),
+      ip: false,
     });
   } catch {
     return;

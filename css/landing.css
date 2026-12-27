@@ -1,58 +1,3 @@
-/* Galerink — generated from tokens.json */
-:root,
-[data-theme="light"] {
-  --brandPrimary: #1f4f54;
-  --brandPrimaryPressed: #184048;
-  --brandTonal: #e4efec;
-  --brandAccent: #b9f532;
-  --bgMain: #f7f8f6;
-  --bgSurface: #ffffff;
-  --bgMuted: #eef1ee;
-  --textPrimary: #1c2d2f;
-  --textSecondary: #5f6f73;
-  --textMuted: #9aa6a8;
-  --borderLight: #dfe5e3;
-  --borderControl: #7a898c;
-  --danger: #c0392b;
-  --modalDangerButton: #b73a3a;
-  --dangerTonal: #fcebe8;
-  --dangerOnDark: #ffb4ab;
-  --workspaceQrCellFilled: #0f2022;
-  --scrim: rgba(15, 32, 34, 0.48);
-  --photoOverlay: rgba(15, 32, 34, 0.64);
-  --teal-900: #0f2f36;
-  --teal-800: #184048;
-  --teal-700: #1f555f;
-  --teal-500: #2f7e8b;
-  --lime-500: #c0f848;
-  --lime-600: #a9df3f;
-  --lime-700: #92c636;
-  --shadow-card: 0 1px 2px rgba(15, 32, 34, 0.06), 0 6px 20px rgba(15, 32, 34, 0.06);
-  --shadow-float: 0 10px 32px rgba(15, 32, 34, 0.18), 0 2px 6px rgba(15, 32, 34, 0.08);
-  --shadow-thumb: 0 1px 3px rgba(15, 32, 34, 0.24);
-}
-:root {
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --size-touch: 48px;
-  --size-control-lg: 48px;
-  --size-control-md: 44px;
-  --size-field: 56px;
-  --size-qr: 180px;
-  --radius-qr: 4px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 28px;
-  --radius-full: 999px;
-  --font-sans: "Figtree", -apple-system, "SF Pro Text", "Roboto", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
-}
 .largeTitle {
   font-family: var(--font-sans);
   font-size: 30px;
@@ -2300,30 +2245,6 @@ a.gk-btn {
   font-size: 17px;
 }
 
-/* Header */
-.site-head {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(247, 248, 246, 0.86);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
-}
-.site-head.scrolled {
-  border-bottom-color: var(--borderLight);
-}
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  min-height: 72px;
-}
-.nav .logo {
-  height: 32px;
-  display: block;
-}
 .nav-links {
   display: flex;
   gap: 4px;
@@ -4092,13 +4013,6 @@ button.inline-link {
   }
 }
 @media (max-width: 720px) {
-  .nav {
-    gap: 6px;
-  }
-  .nav .logo {
-    height: auto;
-    width: min(30vw, 132px);
-  }
   .nav-actions {
     gap: 4px;
   }
@@ -4382,12 +4296,13 @@ button.inline-link {
 .event-qr {
   position: absolute;
   top: 54%;
-  left: 12%;
-  width: 28%;
+  left: 26%;
+  transform: translateX(-50%);
+  width: max(110px, 28%);
   background: white;
   color: var(--textPrimary);
   border-radius: 4cqw;
-  font-size: 2.45cqw;
+  font-size: max(12px, 2.45cqw);
   font-weight: 700;
   text-align: center;
   padding: 2cqw;
@@ -4414,7 +4329,6 @@ button.inline-link {
 /* Descarga de la app para fotógrafos */
 .download-link { margin-right: 16px; }
 .download [hidden] { display: none; }
-.download .nav { justify-content: space-between; }
 .download .gk-btn { text-decoration: none; }
 .download .hero { padding: clamp(58px, 6vw, 92px) 0; }
 .download .hero-grid { grid-template-columns: 1.06fr 1fr; gap: 4%; }
@@ -4489,8 +4403,6 @@ button.inline-link {
   .download .hero-grid { grid-template-columns: 1fr; max-width: 510px; gap: 28px; }
   .download .hero h1 { font-size: clamp(36px, 11vw, 52px); }
   .download .lead { font-size: 18px; margin-bottom: 24px; }
-  .download .nav { min-height: 64px; }
-  .download .nav .gk-btn { padding: 0 6px; }
   .support .gk-btn { width: 100%; }
   .support { font-size: 15px; gap: 4px 12px; }
   .guest-note { font-size: 15px; padding: 24px 0; }
