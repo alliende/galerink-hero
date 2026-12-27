@@ -21,7 +21,7 @@ for (const file of [
 
 const pageFooter = (html) => html.match(/<footer>[^]*?<\/footer>/)?.[0];
 const secondaryFooter = pageFooter(read("contacto.html"));
-for (const route of ["index", ...routes]) {
+for (const route of ["index", "descargar", ...routes]) {
   const html = read(route + ".html");
   assert.match(html, /<html\b/);
   assert.match(html, /<title>/);
@@ -42,6 +42,10 @@ assert.doesNotMatch(
   /client\.apprazi\.com|app\.galerink\.com\/signup|sticky-cta|cl-toggle|15 días gratis/i,
 );
 assert.ok(hero.includes("<!-- hero-analytics -->"));
+assert.ok(read("descargar.html").includes("<!-- hero-analytics -->"));
+assert.equal(hero.match(/href="\/descargar\?/g)?.length, 2);
+assert.doesNotMatch(read("descargar.html"), /href="https:\/\/(apps\.apple|play\.google)\.com/);
+
 const buttons = [...hero.matchAll(/<a\s[^>]*data-pilot-cta="([^"]+)"[^>]*>/g)];
 assert.deepEqual(
   buttons.map((m) => m[1]),

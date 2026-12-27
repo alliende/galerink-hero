@@ -4489,3 +4489,108 @@ footer {
     margin-top: 20px;
   }
 }
+
+/* Descarga de la app para fotógrafos */
+.download-link { margin-right: 16px; }
+.download [hidden] { display: none; }
+.download .nav { justify-content: space-between; }
+.download .gk-btn { text-decoration: none; }
+.download .hero { padding: clamp(58px, 6vw, 92px) 0; }
+.download .hero-grid { grid-template-columns: 1.06fr 1fr; gap: 4%; }
+.download .lead { max-width: 455px; margin: 0 0 28px; text-wrap: pretty; }
+.download .hero a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.download-actions { display: grid; gap: 18px; }
+.support, .stores {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: #dbe9e7;
+  font-size: 16px;
+  font-weight: 700;
+}
+.support a:not(.gk-btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+.support:has(.gk-btn), .personalized { flex-direction: column; align-items: flex-start; }
+.support .gk-btn { min-height: 56px; font-size: 18px; }
+.support .gk-btn:hover { background: var(--lime-500); }
+.stores a { display: flex; align-items: center; height: 54px; border-radius: 9px; }
+.stores a:hover { outline: 2px solid white; outline-offset: 3px; }
+.stores img { width: 162px; display: block; }
+.stores [data-store="google_play"] img { width: 182px; }
+.personalized span:first-child { color: var(--brandAccent); }
+.personalized span:not(:first-child) { margin-top: 12px; font-size: 14px; font-weight: 500; }
+.personalized a:first-of-type { height: 60px; }
+.personalized a:first-of-type img { width: 180px; }
+.personalized [data-store="google_play"]:first-of-type img { width: 202px; }
+.download-art { position: relative; aspect-ratio: 1.16; }
+.download-art::before, .download-art::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+  background: url("/assets/boda.webp") 0 0 / 200%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+}
+.download-art::before { width: 75%; right: 3%; top: 3%; transform: rotate(4deg); }
+.download-art::after {
+  width: 34%;
+  left: 1%;
+  top: 0;
+  transform: rotate(-8deg);
+  background-position: 100% 0;
+  border: 5px solid white;
+}
+.download-qr {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  background: white;
+  color: var(--textPrimary);
+  width: clamp(190px, 20vw, 244px);
+  padding: 16px 12px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-float);
+  line-height: 1.25;
+}
+.download-qr img { display: block; width: 90%; height: auto; margin: auto; }
+.download-qr small { display: block; color: var(--textSecondary); }
+.guest-note { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 32px 0; }
+.guest-note svg { flex: none; color: var(--brandPrimary); }
+.download:is([data-device="mobile"], [data-device="tablet"]) .download-qr { display: none; }
+@media (max-width: 900px) {
+  .download .hero { padding: 40px 0 30px; }
+  .download .hero-grid { grid-template-columns: 1fr; max-width: 510px; gap: 28px; }
+  .download .hero h1 { font-size: clamp(36px, 11vw, 52px); }
+  .download .lead { font-size: 18px; margin-bottom: 24px; }
+  .download .nav { min-height: 64px; }
+  .download .nav .gk-btn { padding: 0 6px; }
+  .support .gk-btn { width: 100%; }
+  .support { font-size: 15px; gap: 4px 12px; }
+  .guest-note { font-size: 15px; padding: 24px 0; }
+  .download-art { display: flex; gap: 8px; aspect-ratio: auto; }
+  .download-art::before, .download-art::after {
+    position: static;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    transform: none;
+    border: 0;
+    box-shadow: none;
+    border-radius: var(--radius-md);
+    aspect-ratio: 1.45;
+  }
+  .download-art::before { background-position: 0 12%; }
+  .download-qr { display: none; }
+  .download[data-device="desktop"] .download-art { flex-wrap: wrap; }
+  .download[data-device="desktop"] .download-qr { display: block; position: static; margin: auto; }
+}
+@media (max-width: 560px) {
+  .download[data-device="desktop"] .download-art::before,
+  .download[data-device="desktop"] .download-art::after { display: none; }
+}
