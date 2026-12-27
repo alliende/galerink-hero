@@ -1,9 +1,14 @@
+import { config } from '../js/stores.js';
+import { validateStores } from './validate-stores.mjs';
+import { pages, footer, renderPage } from "./pages.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
+validateStores(config);
+
 const read = (path) => readFileSync(path, "utf8");
-const hero = read("index.html");
-const routes = ["privacidad", "terminos-y-condiciones", "rgpd", "contacto", "eliminar-cuenta"];
+const hero = renderPage("index");
+const routes = pages.filter((name) => !["index", "descargar"].includes(name));
 const signin = "https://app.galerink.com/signin";
 
 for (const file of [
@@ -19,16 +24,25 @@ for (const file of [
   assert.ok(existsSync(file), "Falta " + file);
 }
 
-const pageFooter = (html) => html.match(/<footer>[^]*?<\/footer>/)?.[0];
-const secondaryFooter = pageFooter(read("contacto.html"));
-for (const route of ["index", ...routes]) {
-  const html = read(route + ".html");
+for (const [, id] of footer.matchAll(/href="\/#([^"]+)"/g)) {
+  assert.ok(hero.includes('id="' + id + '"'), "Destino de footer inexistente: " + id);
+}
+for (const route of pages) {
+  const html = renderPage(route);
   assert.match(html, /<html\b/);
   assert.match(html, /<title>/);
   assert.match(html, /name="description"/);
   assert.doesNotMatch(html, /propuesta visual de landing|generado por ia|Latinoamérica/i);
-  const footer = pageFooter(html);
-  if (route !== "index") assert.equal(footer, secondaryFooter);
+  assert.equal(html.match(/<header class="site-head"/g)?.length, 1);
+  assert.ok(html.includes('href="/css/tokens.css"'));
+  assert.ok(html.includes('href="/css/header.css"'));
+  assert.ok(html.includes('src="/assets/landing/logo.png"'));
+  if (route !== "index") {
+    assert.ok(html.includes(route === "descargar" ? '>Iniciar sesión</a>' : '>Volver al sitio</a>'));
+  }
+  assert.equal(html.match(/<footer\b/g)?.length, 1);
+  assert.ok(html.includes(footer));
+  assert.ok(html.includes('href="/css/footer.css"'));
   for (const path of routes) {
     assert.ok(footer.includes('href="/' + path + '"'), route + " sin enlace a " + path);
   }
@@ -42,6 +56,12 @@ assert.doesNotMatch(
   /client\.apprazi\.com|app\.galerink\.com\/signup|sticky-cta|cl-toggle|15 días gratis/i,
 );
 assert.ok(hero.includes("<!-- hero-analytics -->"));
+assert.ok(read("descargar.html").includes("<!-- hero-analytics -->"));
+for (const medium of ["qr_card", "footer", "workflow"]) {
+  assert.ok(hero.includes('href="/descargar?utm_source=hero&amp;utm_medium=' + medium + '"'));
+}
+assert.doesNotMatch(read("descargar.html"), /href="https:\/\/(apps\.apple|play\.google)\.com/);
+
 const buttons = [...hero.matchAll(/<a\s[^>]*data-pilot-cta="([^"]+)"[^>]*>/g)];
 assert.deepEqual(
   buttons.map((m) => m[1]),

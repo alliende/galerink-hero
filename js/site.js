@@ -117,12 +117,22 @@
   var dlg = document.getElementById("cams"),
     q = document.getElementById("cam-q"),
     empty = dlg.querySelector(".cams-empty");
+  function openCameras() {
+    dlg.showModal();
+    q.focus();
+  }
   document.querySelectorAll(".js-cams").forEach(function (b) {
-    b.addEventListener("click", function () {
-      dlg.showModal();
-      q.focus();
+    b.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openCameras();
     });
   });
+  // Desde otras páginas, el enlace del footer lleva al diálogo de la portada.
+  if (location.hash === "#cams") {
+    history.replaceState(history.state, "", location.pathname + location.search);
+    openCameras();
+  }
   dlg.querySelector(".js-close").addEventListener("click", function () {
     dlg.close();
   });

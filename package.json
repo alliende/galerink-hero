@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && node --test scripts/download.test.mjs",
     "build": "node scripts/build.mjs"
   },
   "dependencies": {

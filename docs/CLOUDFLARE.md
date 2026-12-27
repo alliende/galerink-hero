@@ -51,3 +51,24 @@ Configurar `MIXPANEL_PROJECT_TOKEN` en **Settings → Variables and Secrets** de
 En el preview abrir `/?utm_source=instagram&utm_medium=social&utm_campaign=hero_qa` y pulsar «Probar gratis». En Live View de Lab verificar `hero_viewed` y `hero_pilot_clicked` con `surface=hero`, las mismas UTM y el mismo ID anónimo. El clic incluye `cta_location`. Repetir sin UTM y con «Iniciar sesión» para comprobar que solo se registra la visita. Probar el enlace también con el SDK bloqueado.
 
 En Galerink, crear un embudo de usuarios únicos `hero_viewed` → `hero_trial_clicked`, con `utm_source=instagram` en el primer paso y una ventana de 30 minutos. Para comparar la ubicación de los botones, desglosar el evento de clic por `cta_location`.
+
+### Analítica de /descargar
+
+Se usa el mismo token del ambiente que en la portada. En Lab probar
+`/descargar?utm_source=brevo&utm_medium=email&utm_campaign=onboarding`.
+Esperar un solo `hero_download_viewed`, sin `hero_viewed`, con `surface=hero`,
+`operating_system`, `device_category`, `store_availability` y `source`.
+En portada y descarga solo se miden los códigos UTM permitidos en `js/hero-analytics.js`. Nunca incluir datos del destinatario.
+Si falta la fuente se marca como directa o desconocida. Una fuente sin reconocer queda como otra.
+
+- `hero_download_qr_viewed` indica que se vio al menos la mitad del QR una vez en esa carga.
+  Una visita con `utm_source=desktop_qr` aproxima la apertura del enlace, sin unir dispositivos.
+- `hero_download_store_clicked` indica salida a `store=google_play|app_store`. No acredita instalación.
+- `hero_download_support_clicked` indica intención de contacto por `support_channel=whatsapp|email`.
+  No acredita envío. Probar con el SDK bloqueado y comprobar que se puede seguir navegando.
+
+
+El QR de la portada atribuye llegadas a `utm_source=hero_qr`. Un clic en la tarjeta usa
+`utm_source=hero&utm_medium=qr_card`. Separar ambas procedencias del QR de escritorio
+de la página de descarga. Las llegadas desde un enlace QR también pueden ser enlaces
+reenviados. Para añadir códigos de campaña, actualizar la lista permitida antes de difundirlos.
