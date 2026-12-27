@@ -1,9 +1,10 @@
+import { pages, footer, renderPage } from "./pages.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const read = (path) => readFileSync(path, "utf8");
-const hero = read("index.html");
-const routes = ["privacidad", "terminos-y-condiciones", "rgpd", "contacto", "eliminar-cuenta"];
+const hero = renderPage("index");
+const routes = pages.filter((name) => !["index", "descargar"].includes(name));
 const signin = "https://app.galerink.com/signin";
 
 for (const file of [
@@ -19,16 +20,18 @@ for (const file of [
   assert.ok(existsSync(file), "Falta " + file);
 }
 
-const pageFooter = (html) => html.match(/<footer>[^]*?<\/footer>/)?.[0];
-const secondaryFooter = pageFooter(read("contacto.html"));
-for (const route of ["index", "descargar", ...routes]) {
-  const html = read(route + ".html");
+for (const [, id] of footer.matchAll(/href="\/#([^"]+)"/g)) {
+  assert.ok(hero.includes('id="' + id + '"'), "Destino de footer inexistente: " + id);
+}
+for (const route of pages) {
+  const html = renderPage(route);
   assert.match(html, /<html\b/);
   assert.match(html, /<title>/);
   assert.match(html, /name="description"/);
   assert.doesNotMatch(html, /propuesta visual de landing|generado por ia|Latinoamérica/i);
-  const footer = pageFooter(html);
-  if (route !== "index") assert.equal(footer, secondaryFooter);
+  assert.equal(html.match(/<footer\b/g)?.length, 1);
+  assert.ok(html.includes(footer));
+  assert.ok(html.includes('href="/css/footer.css"'));
   for (const path of routes) {
     assert.ok(footer.includes('href="/' + path + '"'), route + " sin enlace a " + path);
   }

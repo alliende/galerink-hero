@@ -1,9 +1,14 @@
+import { pages, renderPage } from './pages.mjs';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 
-for (const path of ['index.html', 'descargar.html', 'eliminar-cuenta.html', 'privacidad.html', 'terminos-y-condiciones.html', 'rgpd.html', 'contacto.html', 'css', 'js', 'assets', '_redirects', 'robots.txt']) {
+for (const page of pages) {
+  writeFileSync('dist/' + page + '.html', renderPage(page));
+}
+
+for (const path of ['css', 'js', 'assets', '_redirects', 'robots.txt']) {
   if (existsSync(path)) cpSync(path, 'dist/' + path, { recursive: true });
 }
 

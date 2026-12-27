@@ -29,3 +29,13 @@ que prometan la descarga hasta verificar el recorrido real de esa plataforma.
 Los distintivos locales provienen de [Apple](https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/es-es?size=250x83)
 y [Google](https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png).
 El QR se generó localmente y no requiere servicios ni paquetes en el sitio.
+
+## Footer compartido
+
+Editar el contenido y los enlaces en `partials/footer.html` y los estilos en `css/footer.css`.
+Cada página tiene un único marcador `<!-- footer -->`. Al añadir una ruta, registrarla
+en `scripts/pages.mjs` y enlazar la hoja de estilos compartida. Ejecutar
+`npm run check && npm run build` y revisar el contenido de `dist/`, donde el footer
+queda incorporado sin consultas adicionales de JavaScript. Usar rutas desde la raíz
+para que los enlaces funcionen desde las páginas internas. El enlace `/#cams`
+abre el diálogo de cámaras de la portada.
